@@ -16,6 +16,7 @@ mountOptions:
   # Cache Configuration for Victoria Metrics (write-heavy workload)
   - vfs-cache-mode=writes
   - vfs-cache-max-size=5G
+  - vfs-cache-min-free-space=15G
   - vfs-cache-max-age=48h
   - vfs-cache-poll-interval=30s
 

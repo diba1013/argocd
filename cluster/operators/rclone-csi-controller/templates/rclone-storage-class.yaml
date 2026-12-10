@@ -15,7 +15,10 @@ parameters:
 mountOptions:
   # VFS cache options
   - vfs-cache-mode=full
-  - vfs-cache-max-size=20G
+  # Caps this per mount
+  # All mounts are capped by vfs-cache-min-free-space measured at host disk size
+  - vfs-cache-max-size=25G
+  - vfs-cache-min-free-space=15G
   - vfs-cache-max-age=36h
   - vfs-cache-poll-interval=1m
   # Network & Performance options
