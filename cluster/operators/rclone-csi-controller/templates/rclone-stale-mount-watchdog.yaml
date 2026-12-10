@@ -1,0 +1,102 @@
+{{- $values := index .Values "rclone-csi-driver" -}}
+{{- $watchdog := .Values.watchdog -}}
+{{- if and $values.enabled $watchdog.enabled }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rclone-stale-mount-watchdog
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rclone-stale-mount-watchdog
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "delete"]
+  - apiGroups: [""]
+    resources: ["persistentvolumes"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: rclone-stale-mount-watchdog
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: rclone-stale-mount-watchdog
+subjects:
+  - kind: ServiceAccount
+    name: rclone-stale-mount-watchdog
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rclone-stale-mount-watchdog
+data:
+  stale-mount-watchdog.sh: |
+    {{- .Files.Get "files/stale-mount-watchdog.sh" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: rclone-stale-mount-watchdog
+spec:
+  schedule: {{ $watchdog.schedule | quote }}
+  suspend: {{ $watchdog.suspend }}
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 60
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 55
+      ttlSecondsAfterFinished: 600
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: rclone-stale-mount-watchdog
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: watchdog
+              image: {{ $watchdog.image.repository }}:{{ $watchdog.image.tag }}
+              command: ["bash", "/scripts/stale-mount-watchdog.sh"]
+              env:
+                - name: HOME
+                  value: /tmp
+                - name: DRIVER
+                  value: rclone.csi.veloxpack.io
+                - name: NODE_POD_NAMESPACE
+                  value: {{ .Release.Namespace }}
+                - name: NODE_POD_LABEL
+                  value: app={{ $values.node.name }}
+                - name: GRACE_SECONDS
+                  value: {{ $watchdog.graceSeconds | quote }}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                {{- toYaml $watchdog.resources | nindent 16 }}
+              volumeMounts:
+                - name: scripts
+                  mountPath: /scripts
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: scripts
+              configMap:
+                name: rclone-stale-mount-watchdog
+            - name: tmp
+              emptyDir: {}
+{{- end }}

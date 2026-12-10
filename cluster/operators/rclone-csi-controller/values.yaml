@@ -31,3 +31,21 @@ rclone-csi-driver:
       dashboard:
         enabled: true
         namespace: victoria-metrics
+
+# Restarts pods whose rclone mount went stale after the node plugin restarted.
+watchdog:
+  enabled: true
+  image:
+    repository: alpine/k8s
+    tag: 1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa
+  schedule: "* * * * *"
+  # Pauses the CronJob without removing it.
+  suspend: false
+  # Seconds the node plugin has to run before pods are recreated.
+  graceSeconds: 30
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
