@@ -12,6 +12,15 @@ rclone-csi-driver:
       enabled: true
       hostPath: /var/lib/rclone/cache
       mountPath: /root/.cache/rclone
+    # The working set peaked at ~295Mi (RSS ~210Mi) with a 300Mi limit;
+    # Every open file buffers up to `buffer-size` in memory.
+    resources:
+      rclone:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          memory: 512Mi
     # Enable metrics scraping for PVC data rclone mounts.
     metrics:
       enabled: true
