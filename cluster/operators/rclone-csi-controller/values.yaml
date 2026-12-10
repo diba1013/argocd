@@ -4,6 +4,15 @@ rclone-csi-driver:
   enabled: false
 
   node:
+    # The VFS cache is shared by all mounts of a node.
+    #   1. Retain unfluehed writes (e.g. if a container keeps a file open) during restarts.
+    #   2. Prevent dead container layer cache retention.
+    # Mounted over rclone's default cache directory, so no driver flag is required.
+    cache:
+      enabled: true
+      hostPath: /var/lib/rclone/cache
+      mountPath: /root/.cache/rclone
+    # Enable metrics scraping for PVC data rclone mounts.
     metrics:
       enabled: true
       service:
