@@ -2,6 +2,14 @@ cluster:
   name: in-cluster
   server: https://kubernetes.default.svc
 
+# Accepts connections from the agents, requires infrastructure/argocd/components/principal.
+principal:
+  enabled: false
+  # The name that the agents connect to.
+  host: ""
+  # Names of the remote clusters that are allowed to connect.
+  agents: []
+
 ingress:
   enabled: true
   hosts:

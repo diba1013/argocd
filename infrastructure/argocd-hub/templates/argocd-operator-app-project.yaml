@@ -2,6 +2,9 @@ apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
   name: operator
+  labels:
+    {{/* Distribute the project to the agents. */}}
+    agent.argocd.internal/distribute: "true"
 spec:
   description: A basic AppProject for ArgoCD
   sourceRepos:
@@ -9,6 +12,10 @@ spec:
   destinations:
     - server: {{ .Values.cluster.server }}
       namespace: "*"
+    {{- range .Values.principal.agents }}
+    - name: {{ . }}
+      namespace: "*"
+    {{- end }}
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'

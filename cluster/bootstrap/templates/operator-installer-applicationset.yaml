@@ -20,6 +20,8 @@ spec:
   template:
     metadata:
       name: '{{ `{{ .values.name }}-{{ .values.cluster }}` }}'
+      labels:
+        agent.argocd.internal/distribute: '{{ `{{ ne .values.cluster` }} {{ .Values.cluster.name | quote }} }}'
     spec:
       project: operator
       source:

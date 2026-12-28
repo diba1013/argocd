@@ -1,0 +1,73 @@
+{{- if .Values.principal.enabled }}
+{{- $issuer := dict "kind" "Issuer" "name" "argocd-agent-ca" }}
+{{/* Presented to the agents. */}}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-agent-principal-tls
+spec:
+  secretName: argocd-agent-principal-tls
+  commonName: argocd-agent-principal
+  dnsNames:
+    - {{ .Values.principal.host }}
+  issuerRef:
+    {{- toYaml $issuer | nindent 4 }}
+---
+{{/* Presented to argocd-server when it requests live resources. The principal only loads this on startup. */}}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-agent-resource-proxy-tls
+spec:
+  secretName: argocd-agent-resource-proxy-tls
+  commonName: argocd-agent-resource-proxy
+  duration: 8760h
+  dnsNames:
+    - argocd-agent-resource-proxy
+  issuerRef:
+    {{- toYaml $issuer | nindent 4 }}
+---
+{{/* Used by argocd-server to authenticate against the resource proxy, copied into each cluster secret once an agent connects. */}}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-agent-shared-client-tls
+spec:
+  secretName: argocd-agent-shared-client-tls
+  commonName: argocd-agent-shared-client
+  duration: 8760h
+  issuerRef:
+    {{- toYaml $issuer | nindent 4 }}
+---
+{{/* Only the private key is used to sign tokens. */}}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-agent-jwt
+spec:
+  secretName: argocd-agent-jwt
+  commonName: argocd-agent-jwt
+  duration: 8760h
+  privateKey:
+    encoding: PKCS8
+    size: 4096
+    rotationPolicy: Never
+  issuerRef:
+    {{- toYaml $issuer | nindent 4 }}
+{{- range .Values.principal.agents }}
+---
+{{/* Identifies the remote cluster by its common name. Copied by scripts/agent.ts, run it again after a renewal. */}}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-agent-client-{{ . }}
+spec:
+  secretName: argocd-agent-client-{{ . }}
+  commonName: {{ . }}
+  duration: 8760h
+  usages:
+    - client auth
+  issuerRef:
+    {{- toYaml $issuer | nindent 4 }}
+{{- end }}
+{{- end }}

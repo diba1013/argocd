@@ -21,6 +21,8 @@ spec:
     metadata:
       {{/* Set `metadata.name` for each cluster if a service is deployed to more than one of them. */}}
       name: '{{ `{{ .values.name }}` }}'
+      labels:
+        agent.argocd.internal/distribute: '{{ `{{ ne .values.cluster` }} {{ .Values.cluster.name | quote }} }}'
     spec:
       project: service
       source:

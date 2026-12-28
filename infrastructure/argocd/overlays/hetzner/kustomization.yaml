@@ -10,6 +10,7 @@ resources:
 components:
   - ../../components/config/
   - ../../components/plugins/
+  - ../../components/principal/
 
 patches:
   - path: patches/argocd-cm-params-cm.yaml

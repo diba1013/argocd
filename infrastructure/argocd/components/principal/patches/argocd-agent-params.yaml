@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-agent-params
+data:
+  # Listen on all interfaces, agents are authenticated with mTLS.
+  principal.listen.host: ""
+  # Route applications by `spec.destination.name` and ignore everything the application controller handles.
+  principal.destination-based-mapping: "true"
+  principal.label-selector: agent.argocd.internal/distribute=true
+  # Create the cluster secret once an agent connects.
+  principal.self-registration.enabled: "true"
+  principal.self-registration.client-cert-secret: argocd-agent-shared-client-tls
+  principal.jwt.key-path: /app/config/jwt/jwt.key

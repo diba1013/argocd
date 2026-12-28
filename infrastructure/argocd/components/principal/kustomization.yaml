@@ -1,0 +1,55 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+namespace: argocd
+
+resources:
+  - https://github.com/argoproj-labs/argocd-agent/install/kubernetes/principal?ref=v0.11.1
+
+patches:
+  # --- Adjust the principal to this setup. ---
+  # Accept agents from outside, let them register themselves and only distribute resources with the label.
+  - path: patches/argocd-agent-params.yaml
+  # Traefik exposes the principal, do not request a load balancer.
+  - path: patches/argocd-agent-principal-service.yaml
+  # Read the key that signs the tokens of the agents from `tls.key`, the name that is always used by cert-manager.
+  - target:
+      kind: Deployment
+      name: argocd-agent-principal
+    patch: |-
+      - op: test
+        path: /spec/template/spec/volumes/1/name
+        value: jwt-secret
+      - op: replace
+        path: /spec/template/spec/volumes/1/secret/items/0/key
+        value: tls.key
+  # Allow agents to connect through traefik, by default only agents within the same cluster are allowed.
+  - target:
+      kind: NetworkPolicy
+      name: argocd-agent-redis-proxy
+    patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          ports:
+            - protocol: TCP
+              port: 8443
+
+  # --- Connect the existing ArgoCD to the principal. ---
+  # The UI reads the state of applications from redis, but remote applications are stored in the redis of their cluster.
+  # Hence, the UI asks the principal instead (UI -> principal -> redis of the respective cluster).
+  # Store the address of the principal in its own setting, `redis.server` is also used by the other components.
+  - path: patches/argocd-cm-params-cm.yaml
+  # Read the redis address of the UI from this setting.
+  - path: patches/argocd-server.yaml
+  # Allow the principal to connect to redis.
+  - target:
+      kind: NetworkPolicy
+      name: argocd-redis-network-policy
+    patch: |-
+      - op: add
+        path: /spec/ingress/0/from/-
+        value:
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: argocd-agent-principal

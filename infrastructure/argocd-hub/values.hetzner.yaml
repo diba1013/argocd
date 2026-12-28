@@ -1,3 +1,6 @@
+principal:
+  enabled: true
+
 ingress:
   tls:
     enabled: true
