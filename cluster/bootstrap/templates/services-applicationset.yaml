@@ -10,14 +10,16 @@ spec:
         repoURL: {{ .Values.repository.url }}
         revision: {{ .Values.repository.branch }}
         files:
-          - path: services/*/values.yaml
+          - path: services/*/values.*.yaml
         values:
+          cluster: '{{ `{{ .path.filename | trimPrefix "values." | trimSuffix ".yaml" }}` }}'
           name: '{{ `{{ (get .metadata "name") | default (index .path.segments 1) }}` }}'
           namespace: '{{ `{{ (get .metadata "namespace" ) | default (index .path.segments 1) }}` }}'
           crds: '{{ `{{ (dig "application" "crds" "enabled" "" .metadata) | toString }}` }}'
           ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
   template:
     metadata:
+      {{/* Set `metadata.name` for each cluster if a service is deployed to more than one of them. */}}
       name: '{{ `{{ .values.name }}` }}'
     spec:
       project: service
@@ -29,7 +31,7 @@ spec:
           ignoreMissingValueFiles: true
           valueFiles:
             - values.yaml
-            - {{ printf "values.%s.yaml" .Values.cluster.name }}
+            - '{{ `{{ .path.filename }}` }}'
           valuesObject:
             global:
               metadata:
@@ -38,11 +40,12 @@ spec:
               name: '{{ `{{ .values.name }}` }}'
               namespace: '{{ `{{ .values.namespace }}` }}'
               cluster:
-                {{- toYaml .Values.cluster | nindent 16 }}
+                name: '{{ `{{ .values.cluster }}` }}'
+                server: {{ .Values.cluster.server }}
               repository:
                 {{- toYaml .Values.repository | nindent 16 }}
       destination:
-        server: {{ .Values.cluster.server }}
+        name: '{{ `{{ .values.cluster }}` }}'
         namespace: '{{ `{{ .values.namespace }}` }}'
       syncPolicy:
         automated:

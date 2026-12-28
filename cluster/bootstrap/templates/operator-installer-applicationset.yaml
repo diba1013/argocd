@@ -10,15 +10,16 @@ spec:
         repoURL: {{ .Values.repository.url }}
         revision: {{ .Values.repository.branch }}
         files:
-          - path: cluster/operators/*/values.yaml
+          - path: cluster/operators/*/values.*.yaml
         values:
+          cluster: '{{ `{{ .path.filename | trimPrefix "values." | trimSuffix ".yaml" }}` }}'
           name: '{{ `{{ (get .metadata "name") | default (index .path.segments 2) }}` }}'
           namespace: '{{ `{{ (get .metadata "namespace" ) | default (index .path.segments 2) }}` }}'
           crds: '{{ `{{ (dig "application" "crds" "enabled" "" .metadata) | toString }}` }}'
           ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
   template:
     metadata:
-      name: '{{ `{{ .values.name }}` }}-{{ .Values.cluster.name }}'
+      name: '{{ `{{ .values.name }}-{{ .values.cluster }}` }}'
     spec:
       project: operator
       source:
@@ -30,7 +31,7 @@ spec:
           ignoreMissingValueFiles: true
           valueFiles:
             - values.yaml
-            - {{ printf "values.%s.yaml" .Values.cluster.name }}
+            - '{{ `{{ .path.filename }}` }}'
           valuesObject:
             global:
               metadata:
@@ -42,11 +43,12 @@ spec:
               name: '{{ `{{ .values.name }}` }}'
               namespace: '{{ `{{ .values.namespace }}` }}'
               cluster:
-                {{- toYaml .Values.cluster | nindent 16 }}
+                name: '{{ `{{ .values.cluster }}` }}'
+                server: {{ .Values.cluster.server }}
               repository:
                 {{- toYaml .Values.repository | nindent 16 }}
       destination:
-        server: {{ .Values.cluster.server }}
+        name: '{{ `{{ .values.cluster }}` }}'
         namespace: '{{ `{{ .values.namespace }}` }}'
       syncPolicy:
         automated:
