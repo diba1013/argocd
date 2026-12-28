@@ -1,3 +1,3 @@
 apiVersion: v2
-name: argocd-config
+name: argocd-hub
 version: 0.1.0

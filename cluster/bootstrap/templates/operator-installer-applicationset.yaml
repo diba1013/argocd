@@ -22,7 +22,7 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: '{{ `{{ .values.name }}` }}'
+      name: '{{ `{{ .values.name }}` }}-{{ .Values.environment }}'
     spec:
       project: operator
       source:
@@ -30,6 +30,7 @@ spec:
         path: '{{ `{{ .path.path }}` }}'
         targetRevision: {{ .Values.repository.branch }}
         helm:
+          releaseName: '{{ `{{ .values.name }}` }}'
           ignoreMissingValueFiles: true
           valueFiles:
             - values.yaml

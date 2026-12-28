@@ -1,14 +1,14 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argocd-config
+  name: argocd-hub
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
   project: default
   source:
     repoURL: {{ .Values.repository.url }}
-    path: infrastructure/argocd-config
+    path: infrastructure/argocd-hub
     targetRevision: {{ .Values.repository.branch }}
     helm:
       ignoreMissingValueFiles: true
