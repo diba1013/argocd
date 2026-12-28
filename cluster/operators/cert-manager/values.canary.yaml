@@ -1,0 +1,13 @@
+# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
+metadata:
+  namespace: kube-system
+
+cert-manager:
+  prometheus:
+    servicemonitor:
+      # There is no monitoring installed.
+      enabled: false
+
+certificate:
+  # Requires an issuer, which needs a cloudflare token that is sealed for this cluster.
+  enabled: false

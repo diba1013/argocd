@@ -1,0 +1,17 @@
+# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
+metadata:
+  namespace: kube-system
+
+kured:
+  configuration:
+    # We only have limited amount of nodes, therefore drain will likely fail.
+    drainTimeout: 5m
+    forceReboot: true
+
+  # Only reboot the master.
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: "true"
+
+  metrics:
+    # There is no monitoring installed.
+    create: false
