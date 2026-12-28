@@ -3,6 +3,7 @@ metadata:
   namespace: kube-system
 
 kured:
-  # We only have limited amount of nodes, therefore drain will likely fail.
-  drainTimeout: 5m
-  forceReboot: true
+  configuration:
+    # We only have limited amount of nodes, therefore drain will likely fail.
+    drainTimeout: 5m
+    forceReboot: true
