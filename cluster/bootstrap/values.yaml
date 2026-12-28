@@ -9,6 +9,10 @@ cluster:
   name: production
   server: https://kubernetes.default.svc
 
+principal:
+  # The name that the agents connect to, e.g. of a load balancer. Set this on the bootstrap application if it is private.
+  host: agent.argocd.internal
+
 repository:
   url: https://github.com/diba1013/argocd.git
   branch: main

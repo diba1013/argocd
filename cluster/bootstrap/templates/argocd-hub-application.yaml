@@ -23,6 +23,8 @@ spec:
           {{- toYaml .Values.cluster | nindent 10 }}
         repository:
           {{- toYaml .Values.repository | nindent 10 }}
+        principal:
+          host: {{ .Values.principal.host }}
   destination:
     server: {{ .Values.cluster.server }}
     namespace: argocd
@@ -30,3 +32,14 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      {{/* The custom resources of cert-manager and traefik do not exist during a fresh setup. */}}
+      {{/* Without this, nothing is applied, including the projects that are required to install these operators. */}}
+      - SkipDryRunOnMissingResource=true
+    retry:
+      limit: -1
+      refresh: true
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 1m
