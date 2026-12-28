@@ -1,14 +1,14 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argocd-{{ .Values.environment }}
+  name: argocd-{{ .Values.cluster.name }}
   annotations:
     argocd.argoproj.io/sync-wave: "-2"
 spec:
   project: default
   source:
     repoURL: {{ .Values.repository.url }}
-    path: {{ printf "infrastructure/argocd/overlays/%s" .Values.environment }}
+    path: {{ printf "infrastructure/argocd/overlays/%s" .Values.cluster.name }}
     targetRevision: {{ .Values.repository.branch }}
   destination:
     server: {{ .Values.cluster.server }}

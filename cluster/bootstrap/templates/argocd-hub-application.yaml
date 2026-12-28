@@ -14,9 +14,8 @@ spec:
       ignoreMissingValueFiles: true
       valueFiles:
         - values.yaml
-        - values.{{ .Values.environment }}.yaml
+        - values.{{ .Values.cluster.name }}.yaml
       valuesObject:
-        environment: {{ .Values.environment }}
         global:
           metadata:
             domain: {{ .Values.domain }}

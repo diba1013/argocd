@@ -1,5 +1,3 @@
-environment: production
-
 domain: ""
 
 certificate:
@@ -7,6 +5,8 @@ certificate:
     email: ""
 
 cluster:
+  # Selects the ArgoCD overlay and the `values.<name>.yaml` that are applied to this cluster.
+  name: production
   server: https://kubernetes.default.svc
 
 repository:

@@ -29,9 +29,8 @@ spec:
           ignoreMissingValueFiles: true
           valueFiles:
             - values.yaml
-            - {{ printf "values.%s.yaml" .Values.environment }}
+            - {{ printf "values.%s.yaml" .Values.cluster.name }}
           valuesObject:
-            environment: {{ .Values.environment }}
             global:
               metadata:
                 domain: {{ .Values.domain }}

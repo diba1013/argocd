@@ -18,7 +18,7 @@ spec:
           ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
   template:
     metadata:
-      name: '{{ `{{ .values.name }}` }}-{{ .Values.environment }}'
+      name: '{{ `{{ .values.name }}` }}-{{ .Values.cluster.name }}'
     spec:
       project: operator
       source:
@@ -30,9 +30,8 @@ spec:
           ignoreMissingValueFiles: true
           valueFiles:
             - values.yaml
-            - {{ printf "values.%s.yaml" .Values.environment }}
+            - {{ printf "values.%s.yaml" .Values.cluster.name }}
           valuesObject:
-            environment: {{ .Values.environment }}
             global:
               metadata:
                 domain: {{ .Values.domain }}

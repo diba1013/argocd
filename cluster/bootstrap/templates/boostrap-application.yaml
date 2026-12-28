@@ -14,7 +14,7 @@ spec:
       ignoreMissingValueFiles: true
       valueFiles:
         - values.yaml
-        - values.{{ .Values.environment }}.yaml
+        - values.{{ .Values.cluster.name }}.yaml
   destination:
     server: {{ .Values.cluster.server }}
     namespace: argocd
