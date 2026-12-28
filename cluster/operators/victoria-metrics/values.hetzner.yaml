@@ -1,3 +1,7 @@
+# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
+metadata:
+  namespace: victoria-metrics
+
 secrets:
   # Default Grafana admin credentials.
   GRAFANA_USER: "AgDSrWXbH8o32TbQfG4I90gXI5H2O2BsghOJChCwmBYGNVrMWdz3UG+dqFZfqOdxAdGa+XUsO0HpQRpnv8ECf6GY3Gfu5w9E/K8k06fk62G+NHyqn1ouZZvjawnm68BYBCv/fOQMzhMK2Cn/2puGBIiR9x2QRm/M9vJzAdZzSFV84ZvJIODC8G+78BwnEJ//IWLphttJLXZ9UjFy6FXQbV6e5+DRO895FgNPRKDmLROOCkhtZ3ClL3m8Z+xD5aj2HFJMrF820k5E0MvjeqYuCw8cMGOrUZCobXEjOMrLjo2a/1TK9pPnGpI4/Zn/6M/fXu1SC1ZVTmY6IDF7PzCVjh5V9hKtmV+lBpj/RbRcrMWy+y0MaJc/WCQCPUbow941x+qJ6U8nQ4n6+/iqeg/iemtgnZWs+dkI9j89IQfFhc5e+qVzFCVQMSwgmxLDCBwp/tTGYtX0dly5aAm2zySxa0jOSM46wlqJnX4zMFMMBvPt6QgtSogR/ekyz+2yIyoBXqK/habIuHihhMVCAcAdIDL35iszP5y0QM1MXD3D20xWQAwjGTz5xiJX8nt7pXJfUotXNI63T4lGviiguvC7ezbP+a8jseiT5js4P60gkRCcWNMHpARFLMxTD3drZ4VKaTbDySRKA/j92xu+9PCJEvpI8LAXX7JKlyPYt/zoDusvttivZBZt7yzbSUbdmj/FfjUoTxnE8Ng="

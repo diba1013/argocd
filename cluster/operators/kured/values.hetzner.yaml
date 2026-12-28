@@ -1,4 +1,6 @@
-metadata: {}
+# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
+metadata:
+  namespace: kube-system
 
 kured:
   # We only have limited amount of nodes, therefore drain will likely fail.
