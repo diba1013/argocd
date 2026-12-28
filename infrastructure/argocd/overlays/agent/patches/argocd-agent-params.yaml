@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-agent-params
+data:
+  agent.mode: managed
+  agent.creds: mtls:any
+  agent.destination-based-mapping: "true"
+  agent.label-selector: agent.argocd.internal/distribute=true
+  # Detect dead connections, e.g. once the router received a new address.
+  agent.keep-alive.interval: 30s

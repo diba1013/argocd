@@ -6,12 +6,16 @@ certificate:
 
 cluster:
   # Selects the ArgoCD overlay and the `values.<name>.yaml` that are applied to this cluster.
+  # Applications with a `values.<name>.yaml` of any other cluster are deployed there through argocd-agent.
   name: production
   server: https://kubernetes.default.svc
 
 principal:
   # The name that the agents connect to, e.g. of a load balancer. Set this on the bootstrap application if it is private.
   host: agent.argocd.internal
+  # The public IP address of this cluster, only required if the name cannot be resolved by the agents.
+  # Set this on the bootstrap application, not here.
+  ip: ""
 
 repository:
   url: https://github.com/diba1013/argocd.git

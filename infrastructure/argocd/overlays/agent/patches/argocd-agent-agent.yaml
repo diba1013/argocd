@@ -1,0 +1,8 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-agent-agent
+spec:
+  # Two agents must not be connected with the same name, the management cluster only sends events to the latest one.
+  strategy:
+    type: Recreate

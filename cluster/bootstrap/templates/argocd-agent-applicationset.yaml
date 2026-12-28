@@ -1,0 +1,65 @@
+{{/* Manages the ArgoCD of the remote clusters. In contrast to an application, this is only created once the agent has been */}}
+{{/* registered. Otherwise, the management cluster reports a status that cannot be updated by the agent anymore. */}}
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: argocd-agent-installer
+spec:
+  goTemplate: true
+  goTemplateOptions: [missingkey=error]
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            argocd-agent.argoproj-labs.io/self-registered-cluster: "true"
+  {{/* Do not uninstall ArgoCD from a remote cluster when it is removed here. */}}
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: 'argocd-{{ `{{ .name }}` }}'
+      labels:
+        agent.argocd.internal/distribute: "true"
+    spec:
+      project: operator
+      source:
+        repoURL: {{ .Values.repository.url }}
+        path: infrastructure/argocd/overlays/agent
+        targetRevision: {{ .Values.repository.branch }}
+        kustomize:
+          patches:
+            {{/* The address is only known to the bootstrap application. In contrast to the config map, this restarts the agent. */}}
+            - patch: |-
+                apiVersion: apps/v1
+                kind: Deployment
+                metadata:
+                  name: argocd-agent-agent
+                spec:
+                  template:
+                    spec:
+                      containers:
+                        - name: argocd-agent-agent
+                          env:
+                            - name: ARGOCD_AGENT_REMOTE_SERVER
+                              value: {{ .Values.principal.host }}
+                              valueFrom: null
+                      {{- with .Values.principal.ip }}
+                      hostAliases:
+                        - ip: {{ . }}
+                          hostnames:
+                            - {{ $.Values.principal.host }}
+                      {{- end }}
+      destination:
+        name: '{{ `{{ .name }}` }}'
+        namespace: argocd
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - Prune=true
+          - PruneLast=true
+          - ApplyOutOfSyncOnly=true
+          - RespectIgnoreDifferences=true
+          - ServerSideApply=true
