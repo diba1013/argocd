@@ -5,11 +5,11 @@ metadata:
 data:
   theme.css: |
     .theme-light {
-      --banner-background-color: #DAD5C1;
-      --banner-color: #504B31;
+      --banner-background-color: #EDCDCA;
+      --banner-color: #68403E;
     }
 
     .theme-dark {
-      --banner-background-color: #504B31;
-      --banner-color: #DAD5C1;
+      --banner-background-color: #68403E;
+      --banner-color: #EDCDCA;
     }

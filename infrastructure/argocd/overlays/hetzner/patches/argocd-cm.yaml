@@ -5,5 +5,4 @@ metadata:
 data:
   # Hetzner changes should be applied fairly regular.
   timeout.reconciliation: 4m
-  # Make sure that it is visible that we are on a local instance.
-  ui.bannercontent: This is a canary instance. Things might not be too stable.
+  ui.bannercontent: This is a production instance. Be careful when modifying anything.
