@@ -16,6 +16,9 @@ victoria-metrics:
     enabled: false
 
   grafana:
+    # Dashboards and datasources only live in this namespace, no need to read secrets of others.
+    rbac:
+      namespaced: true
     admin:
       existingSecret: victoria-metrics-grafana
       userKey: GRAFANA_USER
@@ -23,6 +26,11 @@ victoria-metrics:
     ingress:
       enabled: false
       annotations: {}
+
+  kube-state-metrics:
+    # Only provides metadata, but requires reading every secret.
+    collectorsExclude:
+      - secrets
 
   prometheus-node-exporter:
     tolerations:
