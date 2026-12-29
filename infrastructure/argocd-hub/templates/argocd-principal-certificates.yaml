@@ -8,6 +8,7 @@ metadata:
 spec:
   secretName: argocd-agent-principal-tls
   commonName: argocd-agent-principal
+  duration: 1080h
   dnsNames:
     - {{ .Values.principal.host }}
   issuerRef:
@@ -21,7 +22,7 @@ metadata:
 spec:
   secretName: argocd-agent-resource-proxy-tls
   commonName: argocd-agent-resource-proxy
-  duration: 8760h
+  duration: 1080h
   dnsNames:
     - argocd-agent-resource-proxy
   issuerRef:
@@ -35,7 +36,7 @@ metadata:
 spec:
   secretName: argocd-agent-shared-client-tls
   commonName: argocd-agent-shared-client
-  duration: 8760h
+  duration: 1080h
   issuerRef:
     {{- toYaml $issuer | nindent 4 }}
 ---
@@ -47,16 +48,15 @@ metadata:
 spec:
   secretName: argocd-agent-jwt
   commonName: argocd-agent-jwt
-  duration: 8760h
+  duration: 1080h
   privateKey:
     encoding: PKCS8
     size: 4096
-    rotationPolicy: Never
   issuerRef:
     {{- toYaml $issuer | nindent 4 }}
 {{- range .Values.principal.agents }}
 ---
-{{/* Identifies the remote cluster by its common name. Copied by scripts/agent.ts, run it again after a renewal. */}}
+{{/* Identifies the remote cluster by its common name. Copied by scripts/agent.ts, renewals are delivered by argocd-agent-certificates. */}}
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
@@ -64,7 +64,7 @@ metadata:
 spec:
   secretName: argocd-agent-client-{{ . }}
   commonName: {{ . }}
-  duration: 8760h
+  duration: 1080h
   usages:
     - client auth
   issuerRef:

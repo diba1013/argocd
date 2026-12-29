@@ -63,15 +63,8 @@ class Cluster {
 	}
 
 	/** Applies with the same field manager as ArgoCD so that it owns all fields once it takes over. */
-	async apply(resource: Resource) {
-		await this.objects.patch(
-			resource,
-			undefined,
-			undefined,
-			"argocd-controller",
-			true,
-			PatchStrategy.ServerSideApply,
-		);
+	async apply(resource: Resource, fieldManager = "argocd-controller") {
+		await this.objects.patch(resource, undefined, undefined, fieldManager, true, PatchStrategy.ServerSideApply);
 	}
 
 	async patch(resource: Resource) {
@@ -256,19 +249,25 @@ async function applySealingKey(remote: Cluster, certificate: string) {
 /** Copies the client certificate and the public certificate authority of the management cluster. */
 async function copyCertificates(remote: Cluster, { "ca.crt": ca, ...client }: Record<string, string>) {
 	await remote.apply({ apiVersion: "v1", kind: "Namespace", metadata: { name: NAMESPACE } });
-	await remote.apply({
-		apiVersion: "v1",
-		kind: "Secret",
-		type: "kubernetes.io/tls",
-		metadata: { name: "argocd-agent-client-tls", namespace: NAMESPACE },
-		data: client,
-	});
-	await remote.apply({
-		apiVersion: "v1",
-		kind: "Secret",
-		metadata: { name: "argocd-agent-ca", namespace: NAMESPACE },
-		data: { "ca.crt": ca },
-	});
+	await remote.apply(
+		{
+			apiVersion: "v1",
+			kind: "Secret",
+			type: "kubernetes.io/tls",
+			metadata: { name: "argocd-agent-client-tls", namespace: NAMESPACE },
+			data: client,
+		},
+		"argocd-agent-certificates",
+	);
+	await remote.apply(
+		{
+			apiVersion: "v1",
+			kind: "Secret",
+			metadata: { name: "argocd-agent-ca", namespace: NAMESPACE },
+			data: { "ca.crt": ca },
+		},
+		"argocd-agent-certificates",
+	);
 }
 
 /** ArgoCD restores the previous address on its own, so only stop it to update its application if that has changed. */

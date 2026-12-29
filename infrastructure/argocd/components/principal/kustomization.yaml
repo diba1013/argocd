@@ -34,6 +34,21 @@ patches:
           ports:
             - protocol: TCP
               port: 8443
+  # Allow the job that rotates the certificates to update the remote clusters, by default only the UI is allowed.
+  - target:
+      kind: NetworkPolicy
+      name: argocd-agent-redis-proxy
+    patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          from:
+            - podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: argocd-agent-certificates
+          ports:
+            - protocol: TCP
+              port: 9090
 
   # --- Connect the existing ArgoCD to the principal. ---
   # The UI reads the state of applications from redis, but remote applications are stored in the redis of their cluster.

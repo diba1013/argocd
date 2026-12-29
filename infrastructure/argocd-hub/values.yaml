@@ -9,6 +9,11 @@ principal:
   host: ""
   # Names of the remote clusters that are allowed to connect.
   agents: []
+  # Rotates the certificates.
+  certificates:
+    image:
+      repository: alpine/k8s
+      tag: 1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa
 
 ingress:
   enabled: true

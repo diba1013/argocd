@@ -1,0 +1,12 @@
+# Filled by the management cluster, which is only allowed to update resources that are managed by ArgoCD.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: argocd-agent-ca
+type: Opaque
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: argocd-agent-client-tls
+type: kubernetes.io/tls
