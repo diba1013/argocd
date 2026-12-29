@@ -20,6 +20,9 @@ spec:
       name: 'argocd-{{ `{{ .name }}` }}'
       labels:
         agent.argocd.internal/distribute: "true"
+      {{/* argocd-agent v0.11 loses status updates of refreshed applications without any annotation. */}}
+      annotations:
+        agent.argocd.internal/keep-status: "true"
     spec:
       project: operator
       source:
