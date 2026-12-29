@@ -17,8 +17,12 @@ spec:
     - digital signature
     - key encipherment
   secretName: wildcard-tls
+  {{- /* Reflector copies into every namespace if the list is empty, hence do not reflect at all. */}}
+  {{- with $certificate.namespaces }}
   secretTemplate:
     annotations:
       reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
+      reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: {{ join "," . | quote }}
       reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
+  {{- end }}
 {{- end }}
