@@ -16,6 +16,30 @@ cert-manager:
     servicemonitor:
       enabled: true
 
+  # Requests are the median usage to reserve as little as possible, limits leave room for spikes.
+  resources:
+    requests:
+      cpu: 5m
+      memory: 32Mi
+    limits:
+      memory: 256Mi
+
+  webhook:
+    resources:
+      requests:
+        cpu: 5m
+        memory: 24Mi
+      limits:
+        memory: 128Mi
+
+  cainjector:
+    resources:
+      requests:
+        cpu: 5m
+        memory: 96Mi
+      limits:
+        memory: 256Mi
+
 certificate:
   enabled: true
 
