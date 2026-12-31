@@ -13,7 +13,63 @@ victoria-metrics:
       retentionPeriod: 7d
       storage:
         storageClassName: local-path
+      # The default requests are too low, recent data and the index of all metrics always stay in memory.
+      # Requests cover the constant swing while data is written and merged. The caches grow with the limit, so keep the default.
+      resources:
+        requests:
+          cpu: 100m
+          memory: 952Mi
+        limits:
+          memory: 1500Mi
+
+  vmagent:
+    spec:
+      # The default requests are too high for a few targets. Requests cover the constant swing of the regular scrapes.
+      # The limit covers buffering metrics while the storage is not available.
+      resources:
+        requests:
+          cpu: 65m
+          memory: 108Mi
+        limits:
+          memory: 500Mi
+
+  vmalert:
+    spec:
+      # The default requests are too high, evaluates the same few rules at a fixed interval.
+      resources:
+        requests:
+          cpu: 12m
+          memory: 46Mi
+        limits:
+          memory: 256Mi
+
+  alertmanager:
+    spec:
+      # The default requests are too high since hardly any alerts are stored.
+      resources:
+        requests:
+          cpu: 5m
+          memory: 26Mi
+        limits:
+          memory: 128Mi
+
   grafana:
+    # There are no defaults. About half of the displayed usage is file cache, which is freed if necessary and not requested.
+    # The limit covers loading dashboards with many panels.
+    resources:
+      requests:
+        cpu: 25m
+        memory: 264Mi
+      limits:
+        memory: 1536Mi
+    sidecar:
+      # There are no defaults. Applies to both sidecars, those only keep the watched dashboards and datasources.
+      resources:
+        requests:
+          cpu: 5m
+          memory: 84Mi
+        limits:
+          memory: 192Mi
     ingress:
       enabled: true
       hosts:
@@ -24,3 +80,21 @@ victoria-metrics:
             # These need to be overwritten manually, since templating is not supported in every usage sadly.
             - grafana.localhost
           secretName: wildcard-tls
+
+  kube-state-metrics:
+    # There are no defaults. The usage only grows with the number of resources in the cluster.
+    resources:
+      requests:
+        cpu: 5m
+        memory: 36Mi
+      limits:
+        memory: 256Mi
+
+  prometheus-node-exporter:
+    # There are no defaults. Runs on every node and only reads the current values of the system.
+    resources:
+      requests:
+        cpu: 5m
+        memory: 18Mi
+      limits:
+        memory: 96Mi

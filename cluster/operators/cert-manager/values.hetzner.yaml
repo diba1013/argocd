@@ -2,6 +2,33 @@
 metadata:
   namespace: kube-system
 
+cert-manager:
+  # There are no defaults. Caches all certificates and their secrets, but only works if one has to be renewed.
+  resources:
+    requests:
+      cpu: 5m
+      memory: 56Mi
+    limits:
+      memory: 256Mi
+
+  webhook:
+    # There are no defaults. Only validates changed certificates.
+    resources:
+      requests:
+        cpu: 5m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+
+  cainjector:
+    # There are no defaults. Constantly caches all secrets and custom resource definitions, those are large.
+    resources:
+      requests:
+        cpu: 5m
+        memory: 72Mi
+      limits:
+        memory: 256Mi
+
 certificate:
   # Every namespace with an ingress that uses the wildcard certificate.
   namespaces:

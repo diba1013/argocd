@@ -61,6 +61,8 @@ spec:
               mountPath: /var/lib/postgresql/data
             - name: dshm
               mountPath: /dev/shm
+          resources:
+            {{- toYaml $postgres.resources | nindent 12 }}
           # Updated Healthchecks using the internal script
           readinessProbe:
             exec:

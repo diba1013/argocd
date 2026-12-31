@@ -15,4 +15,5 @@ components:
 patches:
   - path: patches/argocd-cm-params-cm.yaml
   - path: patches/argocd-cm.yaml
+  - path: patches/argocd-resources.yaml
   - path: patches/argocd-styles-cm.yaml

@@ -1,3 +1,13 @@
 # Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
 metadata:
   namespace: kube-system
+
+reflector:
+  # There are no defaults. Constantly caches all secrets and config maps of the cluster, so the usage is flat.
+  # The limit leaves room for reading all of them again after a lost connection.
+  resources:
+    requests:
+      cpu: 5m
+      memory: 200Mi
+    limits:
+      memory: 512Mi

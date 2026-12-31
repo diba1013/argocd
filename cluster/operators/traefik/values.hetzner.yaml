@@ -44,3 +44,12 @@ traefik:
   additionalArguments:
     # Have kubernetes resolve the secret value since traefik does not ship with a shell wrapper capable of expanding the variable.
     - --providers.kubernetesingress.ingressEndpoint.ip=$(NODE_EXTERNAL_IP)
+
+  # There are no defaults. The routes are small and the usage is flat with little traffic.
+  # The limit covers many parallel connections, e.g. uploads, since a restart interrupts every website.
+  resources:
+    requests:
+      cpu: 5m
+      memory: 56Mi
+    limits:
+      memory: 512Mi
