@@ -16,6 +16,7 @@ spec:
           name: '{{ `{{ (get .metadata "name") | default (index .path.segments 1) }}` }}'
           namespace: '{{ `{{ (get .metadata "namespace" ) | default (index .path.segments 1) }}` }}'
           crds: '{{ `{{ (dig "application" "crds" "enabled" "" .metadata) | toString }}` }}'
+          validation: '{{ `{{ (dig "application" "validation" "enabled" "" .metadata) | toString }}` }}'
           ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
   template:
     metadata:
@@ -71,6 +72,7 @@ spec:
       source:
         helm:
           skipCrds: {{ `{{ eq "false" .values.crds }}` }}
+          skipSchemaValidation: {{ `{{ eq "false" .values.validation }}` }}
 
       ignoreDifferences:
         {{- `{{ range $item := (fromJson .values.ignores) }}` }}

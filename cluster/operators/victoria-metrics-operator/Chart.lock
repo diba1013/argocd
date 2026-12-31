@@ -1,9 +1,9 @@
 dependencies:
 - name: prometheus-operator-crds
   repository: https://prometheus-community.github.io/helm-charts
-  version: 32.0.2
+  version: 34.0.0
 - name: victoria-metrics-operator
   repository: https://victoriametrics.github.io/helm-charts
-  version: 0.68.2
-digest: sha256:912276838a166b3e81f90a53faed605d8f6d831f7c72d70718ad4d402dca7bd9
-generated: "2026-11-01T07:25:12.870237239Z"
+  version: 0.69.0
+digest: sha256:f25f21ba76f4fb5dca85426198a61600e7825e39c95acdbede81d89f8881d0d6
+generated: "2026-12-31T14:12:30.653488723+01:00"

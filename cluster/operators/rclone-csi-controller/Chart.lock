@@ -1,6 +1,6 @@
 dependencies:
 - name: csi-driver-rclone
   repository: oci://ghcr.io/veloxpack/charts
-  version: 0.5.0
-digest: sha256:944861bc1c0f2b575908c71b4854ff16dae0f9ad663a198c665c3da375568fe4
-generated: "2026-10-01T16:33:31.753559284Z"
+  version: 0.5.1
+digest: sha256:cdac319e8a763621b5567ff33b9472a430d877f9e5fb309d537fa47beebc7209
+generated: "2026-12-31T14:12:28.527171995+01:00"
