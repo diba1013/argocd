@@ -5,4 +5,6 @@ metadata:
 data:
   # Hetzner changes should be applied fairly regular.
   timeout.reconciliation: 4m
+  # The gitops account has the same permissions, the built-in admin is only needed for the initial setup.
+  admin.enabled: "false"
   ui.bannercontent: This is a production instance. Be careful when modifying anything.
