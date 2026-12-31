@@ -1,1 +1,6 @@
 metadata: {}
+
+keda:
+  # Only allow access to these namespaces (separated by commas), otherwise KEDA is able to read every secret of the cluster.
+  # Add the namespace of an application in `values.<cluster>.yaml` before scaling it.
+  watchNamespace: keda
