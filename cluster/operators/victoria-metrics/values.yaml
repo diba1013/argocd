@@ -5,9 +5,6 @@ secrets:
   # Default Grafana admin credentials.
   GRAFANA_USER: ""
   GRAFANA_PASSWORD: ""
-  # Storage backend configuration.
-  REMOTE_NAME: ""
-  REMOTE_CONFIGURATION_DATA: ""
 
 victoria-metrics:
   fullnameOverride: victoria-metrics
