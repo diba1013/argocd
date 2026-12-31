@@ -63,6 +63,12 @@ spec:
               mountPath: /dev/shm
           resources:
             {{- toYaml $postgres.resources | nindent 12 }}
+          {{/* A major upgrade runs before the server starts and must not be interrupted by the liveness probe. */}}
+          startupProbe:
+            exec:
+              command: ["/usr/local/bin/healthcheck.sh"]
+            periodSeconds: 5
+            failureThreshold: 120
           # Updated Healthchecks using the internal script
           readinessProbe:
             exec:
