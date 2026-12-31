@@ -12,9 +12,6 @@ traefik:
     # Enable Kubernetes Ingress API support.
     kubernetesIngress:
       enabled: true
-    # Enable ingress-nginx compatibility
-    kubernetesIngressNGINX:
-      enabled: true
 
   # Enable a route to the dashboard for local proxy access.
   ingressRoute:
