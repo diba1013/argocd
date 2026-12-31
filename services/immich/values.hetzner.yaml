@@ -38,6 +38,16 @@ immich:
 
   valkey:
     enabled: true
+    # Valkey has no password, so only allow access from this namespace.
+    networkpolicies:
+      main:
+        controller: main
+        policyTypes:
+          - Ingress
+        rules:
+          ingress:
+            - from:
+                - podSelector: {}
     persistence:
       data:
         enabled: true
