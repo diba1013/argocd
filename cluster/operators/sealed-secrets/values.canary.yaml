@@ -1,7 +1,3 @@
 # Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
 metadata:
   namespace: kube-system
-
-sealed-secrets:
-  # Keep using the key that has been provided by scripts/agent.ts, otherwise a new one is generated every 30 days.
-  keyrenewperiod: "0"

@@ -1,6 +1,10 @@
 metadata:
   namespace: kube-system
 
+sealed-secrets:
+  # Keep using the key that has been provided manually, otherwise a new one is generated every 30 days.
+  keyrenewperiod: "0"
+
 common:
   secrets:
     CERT: ""
