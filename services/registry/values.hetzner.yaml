@@ -10,10 +10,6 @@ secrets:
 
 configuration:
   secrets:
-    - name: probe
-      # Encrypt entry as basic auth.
-      #  echo -n <username>:<password> | base64
-      data: AgAs5Qx5ct/bFXU4XJzAaRnDDTJQZ/NtzLo3Kxk7HN9GzMeMhDpmC2QDCJQL26nBbHleGNAnA7FPzLFSl6tsEjcNujY0tnpZJo+jwVhO4i4SYt7eWKPvzvpDJI0M7Qgu/gdJD0RmMrc5iz5AlvxNIsQr9P2fIzMg1wZBHUKc2W7r64yv1b6mw+XdTrCNGbe0QAhjU4W0++pUZFcfoagQMJ8UVWOPrI75SpuI5KTz7f1RFa5AQmTryuKLCA8rE030jB4bMOOkbANtS3kfHclsYJbfNryVPF87upJQthTCA61mRix9+BqjPjZwNJQd3t0/8/+Mt6082CrNErTvbNIkyox3V9h9TMW2aWVjgRg7WuDTxIFCVAnhhyhgc/6wIKuPIZ9sJY3n41igM3sJ58EuDWJEYPlBJZS81sHF5YCGvrBseSxZ1gzcJUzNS23qE64IAjAtqm2yVxhgngBf01pGKqPEOWIcSVyuabGzs8F7UjQUbXRubDDCyMrd0GSKsTZqk97pNZHW6+6oc2W7hatk62UsqTc6Gu+M6G16SAzYfKrsfzYDo8TAbMaq2vlfWRtsyFNIxLW9MoYUzOY50DKcauqudUD3GLvvEW75Ut4RDEX8R6rF7kWafGgvRoeYcFFFs5ARr6VxYh9250f+TLjEnO24KZujBT8yDxp/8N0MxnKmU8NmrDWtrhAD6ygSDhhXDXepDUpeS++LsZktIW58b0aHe3TK+IGhuoayn4K0GmDxKdMx4eHbOkWLqhZoGOIIr6Yf/nPbe2Y/JI6Dy9Bymgr3pp8hZ16vF6L/Net6yOGFovvXQ86DyO3MTlYu7cwnaLw=
     - name: htpasswd
       # Encrypt entries with the following command, then encrypt the whole file with sealed secrets.
       #  docker run --rm httpd:alpine htpasswd -bBn <username> <password>

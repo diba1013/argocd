@@ -48,10 +48,6 @@ configuration:
               - method: GET
                 rate: 5
   secrets:
-    - name: probe
-      # Encrypt entry as basic auth.
-      #  echo -n <username>:<password> | base64
-      data: ""
     - name: htpasswd
       # Encrypt entries with the following command, then encrypt the whole file with sealed secrets.
       #  docker run --rm httpd:alpine htpasswd -bBn <username> <password>
