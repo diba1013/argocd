@@ -1,10 +1,5 @@
 metadata:
   namespace: immich
-  application:
-    # The schema of the chart references an external URL, which helm rejects since ArgoCD v3.6.6.
-    # Remove this with v0.14.0 of the chart, it contains the whole schema.
-    validation:
-      enabled: false
 
 enabled: true
 
