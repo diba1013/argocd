@@ -1,4 +1,3 @@
-{{- if .Values.registry.enabled }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -8,4 +7,3 @@ data:
   {{ $spec.name }}: |
     {{ tpl $spec.data $ | nindent 4}}
   {{ end -}}
-{{- end }}

@@ -9,8 +9,6 @@ global:
 secrets:
   REMOTE_NAME: ""
   REMOTE_CONFIGURATION_DATA: ""
-  # Encrypted .dockerconfigjson containing this registries credentials.
-  CONTAINER_REGISTRY_CREDENTIALS: ""
 
 registry:
   enabled: true

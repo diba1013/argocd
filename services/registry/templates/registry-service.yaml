@@ -1,4 +1,3 @@
-{{- if .Values.registry.enabled }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -29,4 +28,3 @@ spec:
     - port: 5000
       targetPort: 5000
       name: http
-{{- end }}

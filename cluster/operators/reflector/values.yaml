@@ -1,2 +1,6 @@
 metadata:
   namespace: kube-system
+
+secrets:
+  # Encrypted .dockerconfigjson which is reflected to all namespaces.
+  CONTAINER_REGISTRY_CREDENTIALS: ""
