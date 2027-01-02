@@ -1,5 +1,6 @@
 # values.yaml
-metadata: {}
+metadata:
+  namespace: traefik
 
 secrets:
   EXTERNAL_IP: ""

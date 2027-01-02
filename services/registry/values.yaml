@@ -1,5 +1,6 @@
 # Configuration for ArgoCD.
-metadata: {}
+metadata:
+  namespace: registry
 
 # Injected via ArgoCD.
 global:
