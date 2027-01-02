@@ -1,3 +1,6 @@
+# Previous name of `osprey`, must match `values.osprey.yaml`.
+# The deployed bootstrap application still reads this file and would use the defaults without it.
+# Remove this once the application has been synced and reads `values.osprey.yaml`.
 cluster:
-  name: hetzner
+  name: osprey
   environment: production

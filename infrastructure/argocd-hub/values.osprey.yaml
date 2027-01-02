@@ -1,0 +1,8 @@
+principal:
+  enabled: true
+  agents:
+    - canary
+
+ingress:
+  tls:
+    enabled: true

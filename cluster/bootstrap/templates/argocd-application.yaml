@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argocd-{{ .Values.cluster.name }}
+  name: argocd
   annotations:
     argocd.argoproj.io/sync-wave: "-2"
 spec:
