@@ -6,17 +6,43 @@ spec:
   goTemplate: true
   goTemplateOptions: [missingkey=error]
   generators:
-    - git:
-        repoURL: {{ .Values.repository.url }}
-        revision: {{ .Values.repository.branch }}
-        files:
-          - path: cluster/operators/*/values.*.yaml
-        values:
-          cluster: '{{ `{{ .path.filename | trimPrefix "values." | trimSuffix ".yaml" }}` }}'
-          name: '{{ `{{ (get .metadata "name") | default (index .path.segments 2) }}` }}'
-          namespace: '{{ `{{ (get .metadata "namespace" ) | default (index .path.segments 2) }}` }}'
-          crds: '{{ `{{ (dig "application" "crds" "enabled" "" .metadata) | toString }}` }}'
-          ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
+    - matrix:
+        generators:
+          {{/* 1. Every application on every registered cluster, all parameters are provided as `.values`. */}}
+          - matrix:
+              generators:
+                {{/* The applications must come first, the `values` of the second generator can read the parameters of the first one. */}}
+                {{/* Otherwise, `dig` would look for these settings in the cluster and always return the defaults. */}}
+                - git:
+                    repoURL: {{ .Values.repository.url }}
+                    revision: {{ .Values.repository.branch }}
+                    files:
+                      - path: cluster/operators/*/values.yaml
+                    values:
+                      name: '{{ `{{ dig "metadata" "name" .path.basename . }}` }}'
+                      namespace: '{{ `{{ dig "metadata" "namespace" .path.basename . }}` }}'
+                      {{/* Either `environment` or `cluster`, refers to the value of the cluster below. */}}
+                      discovery: '{{ `{{ dig "metadata" "application" "discovery" "environment" . }}` }}'
+                      crds: '{{ `{{ dig "metadata" "application" "crds" "enabled" "" . }}` }}'
+                      ignores: '{{ `{{ dig "metadata" "application" "ignoreDifferences" (list) . | toJson }}` }}'
+                - clusters:
+                    {{/* Without a selector, the local cluster is listed a second time as `in-cluster`. */}}
+                    selector:
+                      matchLabels:
+                        argocd.argoproj.io/secret-type: cluster
+                    values:
+                      {{/* Due to this order, `.name` would be the `name` of the `values.yaml` of an application if it has one. */}}
+                      {{/* Only clusters have a `.nameNormalized`, which is the same as their name. */}}
+                      cluster: '{{ `{{ .nameNormalized }}` }}'
+                      environment: '{{ `{{ index .metadata.labels "environment" | default .nameNormalized }}` }}'
+          {{/* 2. Only keeps those with a file for the environment or cluster, nothing else is used from it. */}}
+          - git:
+              repoURL: {{ .Values.repository.url }}
+              revision: {{ .Values.repository.branch }}
+              pathParamPrefix: discovered
+              files:
+                - path: '{{ `{{ .path.path }}/values.{{ index .values .values.discovery }}.yaml` }}'
+  {{/* Losing the registration of a cluster must not delete its resources, remove them manually if required. */}}
   syncPolicy:
     preserveResourcesOnDeletion: true
   template:
@@ -38,7 +64,8 @@ spec:
           ignoreMissingValueFiles: true
           valueFiles:
             - values.yaml
-            - '{{ `{{ .path.filename }}` }}'
+            - 'values.{{ `{{ .values.environment }}` }}.yaml'
+            - 'values.{{ `{{ .values.cluster }}` }}.yaml'
           valuesObject:
             global:
               metadata:
