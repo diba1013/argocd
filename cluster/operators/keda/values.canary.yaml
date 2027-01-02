@@ -1,3 +1,2 @@
-# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
-metadata:
-  namespace: keda
+# Deployed with the default values.
+{}

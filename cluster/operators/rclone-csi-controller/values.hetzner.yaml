@@ -1,6 +1,3 @@
-metadata:
-  namespace: rclone-csi-controller
-
 rclone-csi-driver:
   enabled: true
 

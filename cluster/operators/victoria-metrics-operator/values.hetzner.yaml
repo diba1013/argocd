@@ -1,7 +1,3 @@
-# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
-metadata:
-  namespace: victoria-metrics
-
 victoria-metrics:
   # There are no defaults. Constantly caches the resources that it manages.
   # The limit covers converting all of them after a restart.

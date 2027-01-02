@@ -1,7 +1,3 @@
-# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
-metadata:
-  namespace: kube-system
-
 cert-manager:
   prometheus:
     servicemonitor:

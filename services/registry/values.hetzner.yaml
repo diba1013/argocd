@@ -1,7 +1,3 @@
-# Configuration for ArgoCD.
-metadata:
-  namespace: registry
-
 registry:
   # Idle most of the time since images are streamed. The limit covers parallel uploads and the regular cleanup.
   resources:

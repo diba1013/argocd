@@ -1,7 +1,3 @@
-# Configuration for ArgoCD, replicated from values.yaml since applications are generated from this file.
-metadata:
-  namespace: kube-system
-
 cert-manager:
   # There are no defaults. Caches all certificates and their secrets, but only works if one has to be renewed.
   resources:

@@ -1,6 +1,3 @@
-metadata:
-  namespace: immich
-
 enabled: true
 
 secrets:
