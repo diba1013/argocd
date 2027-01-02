@@ -1,0 +1,38 @@
+cert-manager:
+  # There are no defaults. Caches all certificates and their secrets, but only works if one has to be renewed.
+  resources:
+    requests:
+      cpu: 5m
+      memory: 56Mi
+    limits:
+      memory: 256Mi
+
+  webhook:
+    # There are no defaults. Only validates changed certificates.
+    resources:
+      requests:
+        cpu: 5m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+
+  cainjector:
+    # There are no defaults. Constantly caches all secrets and custom resource definitions, those are large.
+    resources:
+      requests:
+        cpu: 5m
+        memory: 72Mi
+      limits:
+        memory: 256Mi
+
+certificate:
+  # Every namespace with an ingress that uses the wildcard certificate.
+  namespaces:
+    - argocd
+    - immich
+    - registry
+    - victoria-metrics
+
+issuer:
+  enabled: true
+  token: AgAnlfCuK3YJqwjSHxvDlaXvPTIhG8l62nYk+kXm8xUCuQj0n6p8CbaDQUeMbMr452LQG3Z1uT71jMAykPMv6EBwz/lUaCJ7748gqF7QYf0HguO1lqvNY8nSBgHGdf8iuuOMH5z+/RVYAfHRvJQTBL1TvSPr287zxfqxaa+Uiqj3lpbWgUWgoKpz3gIv4RpadGgd2FMZcwXUKoQwE1r49/TmwiT+TTa5U/CVQx7VgVczdVAyOnmfu75Bc07tr7cPoLSzzZZqodTJncJtx0i/bgXoW4LYwvPsFATn1iPWpof0/KX4mHMAuH7qbJOBeLq8vtLQTdI+tOE+Ry07bYMk3IOlipVMgib/pkDQByQdCYCLIhxogdW0kyw8dfPl1COVjvBLlxcgf3olHfnf6JbDSJLwIWxUr/79qc0X5SkfZoq/P1yHj5u9r+slUN7Z3CZZNwu8nztNJ3IJUJcj+dmSP1onMbMe4qc5pEGdThhKJnlQyULuuLb8FDgKu6qqzoOmN3ScPYWYQyocfi+FMTX1pr8PfcDwpZKT7YI/hegnwn1Twd9t89NevPs06F//556iyRNKLkrqjeOfA37OFeccjl1+JGx029JXLfIqIWCfoHCXHETcVrwQ+hdkQFcPIBfma2wf88Qfet0LwDbfTE5JuSArY0I+dhfk4HILBW4PtvRTtNNqj1H3p3prpINtHtRnwxZzq8KybjO/mhkZRVezacxCq7n6dViUopbR+5iCIAc+lemEXpJKLOegvRbvFMXKSV13te6mbQ==

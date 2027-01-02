@@ -1,0 +1,25 @@
+keda:
+  watchNamespace: immich,registry
+
+  resources:
+    # The defaults are meant for many scaled applications, only watches a few resources here.
+    operator:
+      requests:
+        cpu: 5m
+        memory: 36Mi
+      limits:
+        memory: 256Mi
+    # The defaults are meant for many metrics, constantly answers the API server even without any.
+    metricServer:
+      requests:
+        cpu: 8m
+        memory: 42Mi
+      limits:
+        memory: 256Mi
+    # The defaults are meant for frequent changes, only runs if a scaled application is changed.
+    webhooks:
+      requests:
+        cpu: 5m
+        memory: 20Mi
+      limits:
+        memory: 256Mi

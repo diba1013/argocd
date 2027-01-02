@@ -6,9 +6,12 @@ certificate:
 
 cluster:
   # Selects the ArgoCD overlay and the `values.<name>.yaml` that are applied to this cluster.
-  # Applications with a `values.<name>.yaml` of any other cluster are deployed there through argocd-agent.
+  # Applications of any other cluster are deployed there through argocd-agent.
   name: production
   server: https://kubernetes.default.svc
+  # Applications with a `values.<environment>.yaml` are deployed to this cluster, defaults to its name.
+  # Remote clusters are labelled by `scripts/agent.ts`.
+  environment: ""
 
 principal:
   # The name that the agents connect to, e.g. of a load balancer. Set this on the bootstrap application if it is private.

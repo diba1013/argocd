@@ -1,0 +1,12 @@
+reflector:
+  # There are no defaults. Constantly caches all secrets and config maps of the cluster, so the usage is flat.
+  # The limit leaves room for reading all of them again after a lost connection.
+  resources:
+    requests:
+      cpu: 5m
+      memory: 200Mi
+    limits:
+      memory: 512Mi
+
+secrets:
+  CONTAINER_REGISTRY_CREDENTIALS: AgDYRzv2BrpMICUfMGv/jAd5YfUcIba1X6dbvC+KZuNz8NqM8Gv2fJsX752kKR06EtCsV/PfFfyu2u2qOZLrU6voBnNVd2pmXE5fjV1ENN/Oz5NtjEQTLS+u/yTA+EZOQmHUMr7iOcUD3cSQLOlHquOMrMvEdZ6P8IjJLfawTx5reOXmiK4D6ZxjmodzIDlUCZeHGa/bB3EKUiGyxqUCO5bakYjnjX1KXee/kCuuH7q0Y0CP5Ywxiygto3y8KrSU4CeFw69RHY+m/XdUjvFkJp0wqjzW+XUw3wwUD2LjqE0DlX1mpAM210Sctd6g/oUkui6gw14UhK6AjVOnCAIji75CklcQPmcVcGvZYDbtnnV4ZEkxTVMncSWVCsePqryDe8/1ShjQgEpTSdU0VsCXxzfX7BgKagk2ZVCQUlLb/BosafAZfKy48EImSjKQEfW8nyuBZ2uvQw5943E8a40et8+Algu3FOzQ20zKI9r4FNLsGeOw/TV7rKdg9W7DLTa/bpV+vPm/3h3dCseq6iUcYUKINe78+jp1p2thHVu60vFRwUctc/g+o3pEnW4g5q0zE5k9K/e2Lk7LBovugGDTjDBocIGlqUZsdivVXdudbURGlmyrJ6lvUxWoxomq0MHrw2ZMY1hjhGHqUumD7YjObtXuAcaBzt9I25kki8rGiocuK8xqvbeymes65te9xRL/YpqtQi28f6Iq3KTPZhYHDbvut8W/I/0RPyoSYjFReLKvaw8Xvxck0CbiOHazvT/tTw8MdZ6sjlpAhfRYRpXAInrKX0d5vJqN0a30lwVV5ZOe4Lx292KWerVIDI84R1EWn9qyLDrm8hTzJLmSEV/4N8I4jai1j2wJ4tfWmEygp3YEnVR+Kx1Mr5e/QO3HK4AW+4Se96IwAntRaZyw97mOTr5OBWmBHfgC3WuyQaEhtSQe5KjoFDbcbNt+eQVsG5iXscvk/M7W+GvepkRRpsq4OFwo0j9zk1c7vH+XBIn0bnDLE1S2acDzkg9jCHnl63/EwxNZq0ZP8G9q9fNGk6J9VBEDy5BBKoCXLRsXwc9EriaxukvPB6R3k8rzG9ZR3uBBrEAOOSb9jXmoSO4SigIVudC5XDK/8YONWQAE7GsyVIZV1EQ9vqbjSA==
