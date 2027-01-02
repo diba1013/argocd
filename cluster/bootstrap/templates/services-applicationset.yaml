@@ -18,6 +18,8 @@ spec:
           crds: '{{ `{{ (dig "application" "crds" "enabled" "" .metadata) | toString }}` }}'
           validation: '{{ `{{ (dig "application" "validation" "enabled" "" .metadata) | toString }}` }}'
           ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
+  syncPolicy:
+    preserveResourcesOnDeletion: true
   template:
     metadata:
       {{/* Set `metadata.name` for each cluster if a service is deployed to more than one of them. */}}

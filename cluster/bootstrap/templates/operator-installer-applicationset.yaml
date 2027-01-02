@@ -17,6 +17,8 @@ spec:
           namespace: '{{ `{{ (get .metadata "namespace" ) | default (index .path.segments 2) }}` }}'
           crds: '{{ `{{ (dig "application" "crds" "enabled" "" .metadata) | toString }}` }}'
           ignores: '{{ `{{ (dig "application" "ignoreDifferences" (list) .metadata) | toJson }}` }}'
+  syncPolicy:
+    preserveResourcesOnDeletion: true
   template:
     metadata:
       name: '{{ `{{ .values.name }}-{{ .values.cluster }}` }}'
