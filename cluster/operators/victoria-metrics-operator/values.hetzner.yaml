@@ -1,9 +1,0 @@
-victoria-metrics:
-  # There are no defaults. Constantly caches the resources that it manages.
-  # The limit covers converting all of them after a restart.
-  resources:
-    requests:
-      cpu: 10m
-      memory: 72Mi
-    limits:
-      memory: 256Mi
