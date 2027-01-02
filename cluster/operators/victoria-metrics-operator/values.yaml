@@ -4,8 +4,9 @@ metadata:
 victoria-metrics:
   crds:
     plain: true
+    # Keep all resources if the application is removed or renamed, otherwise the stored metrics are deleted as well.
     cleanup:
-      enabled: true
+      enabled: false
     upgrade:
       enabled: true
       forceConflicts: true
