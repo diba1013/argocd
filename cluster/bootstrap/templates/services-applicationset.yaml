@@ -48,7 +48,7 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: '{{ `{{ .values.name }}` }}'
+      name: '{{ `{{ .values.name }}-{{ .values.cluster }}` }}'
       labels:
         agent.argocd.internal/distribute: '{{ `{{ ne .values.cluster` }} {{ .Values.cluster.name | quote }} }}'
       {{/* argocd-agent v0.11 loses status updates of refreshed applications without any annotation. */}}
